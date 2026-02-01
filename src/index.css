@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+/* =========================
+   GLOBAL FIX (white overscroll / gaps)
+========================= */
+html,
+body,
+#root {
+  height: 100%;
+  min-height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #050716; /* fallback */
+}
+
+body {
+  overscroll-behavior: none;
+  overflow-x: hidden; /* ✅ oq gaplar chiqmasin */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ✅ scrollbar ko‘rinmasin (navbar scroll uchun ham foydali) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =========================
+   PREMIUM BACKGROUND SYSTEM
+   (fixed layers so scroll doesn't break)
+========================= */
+.app-root {
+  min-height: 100vh;
+  background: #050716;
+  position: relative;
+}
+
+/* fixed background wrapper */
+.bg-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* base dark */
+.bg-base {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      900px 600px at 30% 15%,
+      rgba(120, 60, 255, 0.18),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 600px at 70% 20%,
+      rgba(60, 140, 255, 0.14),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 600px at 50% 90%,
+      rgba(255, 200, 90, 0.10),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #060816, #040413 55%, #03030d);
+}
+
+/* nebula (animated) */
+.bg-nebula {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(
+      1000px 700px at 15% 10%,
+      rgba(168, 85, 247, 0.45),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 650px at 85% 15%,
+      rgba(59, 130, 246, 0.35),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 650px at 50% 92%,
+      rgba(251, 191, 36, 0.18),
+      transparent 60%
+    ),
+    radial-gradient(
+      600px 420px at 60% 55%,
+      rgba(16, 185, 129, 0.10),
+      transparent 60%
+    );
+  filter: saturate(1.2) blur(18px);
+  opacity: 0.9;
+  animation: nebulaMove 16s ease-in-out infinite;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes nebulaMove {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-18px, 10px, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* stars layers */
+.bg-stars {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.9) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: 0.10;
+  animation: twinkle 6s ease-in-out infinite;
+}
+
+.bg-stars-2 {
+  background-size: 34px 34px;
+  opacity: 0.06;
+  animation: twinkle2 9s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  50% {
+    opacity: 0.14;
+  }
+}
+@keyframes twinkle2 {
+  0%,
+  100% {
+    opacity: 0.04;
+  }
+  50% {
+    opacity: 0.08;
+  }
+}
+
+/* moon glow */
+.bg-moon {
+  position: absolute;
+  top: -140px;
+  right: -140px;
+  width: 520px;
+  height: 520px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(255, 255, 255, 0.18),
+    rgba(255, 255, 255, 0.06) 45%,
+    transparent 70%
+  );
+  box-shadow: 0 0 140px rgba(255, 255, 255, 0.10);
+  opacity: 0.85;
+}
+
+/* cursor glow (parallax) uses CSS vars set from Layout */
+.cursor-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px 320px at var(--mx, 50%) var(--my, 30%),
+    rgba(168, 85, 247, 0.22),
+    transparent 60%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  transition: background 80ms linear;
+}
+
+/* shooting stars */
+.shooting {
+  position: absolute;
+  width: 220px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.75),
+    rgba(255, 255, 255, 0)
+  );
+  opacity: 0.35;
+  transform: rotate(-18deg);
+  filter: blur(0.2px);
+  animation: shoot 8s linear infinite;
+}
+.s1 {
+  top: 18%;
+  left: -30%;
+  animation-delay: 0s;
+}
+.s2 {
+  top: 42%;
+  left: -35%;
+  animation-delay: 2.8s;
+  opacity: 0.25;
+}
+.s3 {
+  top: 68%;
+  left: -40%;
+  animation-delay: 5.2s;
+  opacity: 0.18;
+}
+
+@keyframes shoot {
+  0% {
+    transform: translateX(0) rotate(-18deg);
+  }
+  100% {
+    transform: translateX(160vw) rotate(-18deg);
+  }
+}
+
+/* subtle shine */
+.bg-shine {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    900px 500px at 50% 70%,
+    rgba(255, 255, 255, 0.06),
+    transparent 65%
+  );
+  opacity: 0.8;
+}
+
+/* vignette */
+.bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    1200px 900px at 50% 20%,
+    transparent 55%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+/* =========================
+   NEON (stronger) ✅
+========================= */
+.neon-hover:hover {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.20),
+    0 0 32px rgba(168, 85, 247, 0.60),
+    0 0 120px rgba(59, 130, 246, 0.30);
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
